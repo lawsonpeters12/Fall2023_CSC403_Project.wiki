@@ -1,4 +1,4 @@
-# C# Program Documentation
+# The Bigger Dogs Documentation
 
 ## Introduction
 This is the documentation for `Fall2020_CSC403_Project` project. This project is an RPG game build in C#.
