@@ -6,7 +6,7 @@ This documents the `FrmLevel.cs` file.
 1. [Overview](#overview)
 2. [Key Components](#key-components)
 3. [Usage](#usage)
-4. [Save and Load Functionality](#save-and-load)
+4. [Save and Load Functionality](#save-and-load-functionality)
 5. [Keyboard Controls](#keyboard-controls)
 
 ## Overview
