@@ -41,4 +41,9 @@ The program supports saving and loading game states using the save file 'Save.tx
 
 - **Movement Keys (Up Arrow, Down Arrow, Left Arrow, Right Arrow, W, A, S, D)**: Move the player's character. Orthogonal and Diagonal movement is supported.
 - **I**: Open the inventory form. Contains the items of the player and an X button to close inventory.
-- **Escape**: Opens the Pause Form and pauses the game. The Pause Form contains buttons for `Exit`, `Resume`, `Restart`, `Save`, and `Load`. The `Exit `button closes the program. The `Resume` button closes the Pause Form and un-pauses the game. The `Restart` button initializes a new FrmLevel object and restarts the game. The `Save` button saves player and level attributes to 'Save.txt'. The `Load` button sets the player and level attributes to what is in the 'Save.txt' file.
+- **Escape**: Opens the Pause Form and pauses the game. The Pause Form contains buttons for `Exit`, `Resume`, `Restart`, `Save`, and `Load`. 
+The `Exit` button closes the program. 
+The `Resume` button closes the Pause Form and un-pauses the game. 
+The `Restart` button initializes a new FrmLevel object and restarts the game. 
+The `Save` button saves player and level attributes to 'Save.txt'. The 
+`Load` button sets the player and level attributes to what is in the 'Save.txt' file.
