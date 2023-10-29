@@ -33,7 +33,7 @@ The `FrmLevel` class is a Windows Forms application that contains the starting l
 
 The `FrmLevel` class can be instantiated either when the player selects a character or when the user loads the game from a previous save state. The player can move the character using arrow keys or "WASD" and engage in battles with enemies by walking into them. As the player defeats enemies, they gain experience and can level up to become stronger.
 
-## Save and Load
+## Save and Load Functionality
 
 The program supports saving and loading game states using the save file 'Save.txt'. When the **Save** button is pressed, it gathers and saves the player's character, health, position, level, experience, and the defeat status of enemies. When the **Load** button is pressed, the level and player attributes are set what's in the save file.
 
