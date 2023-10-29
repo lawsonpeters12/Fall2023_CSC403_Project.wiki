@@ -22,7 +22,7 @@ The `FrmLevel` class is a Windows Forms application that contains the starting l
 ### Player
 - The `player` represents the main character controlled by the user.
 - It can move in different directions controlled by the user and initiate battles with enemies.
-- The player's Character, Health, Location, and Experience are tracked.
+- The player's `Character`, `Health`, `Location`, and `Experience` are tracked.
 
 ### Enemies
 - The form is initialized with three enemies: `enemyPoisonPacket`, `bossKoolaid`, and `enemyCheeto`.
