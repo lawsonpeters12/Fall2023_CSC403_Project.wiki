@@ -1,5 +1,5 @@
 ## Introduction
-This documents the `FrmLevel.cs` file, the primary form the game is played on.
+This documents the `FrmLevel.cs` file.
 
 ## Table of Contents
 
