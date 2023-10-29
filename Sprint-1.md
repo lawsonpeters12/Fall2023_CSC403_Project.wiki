@@ -11,6 +11,7 @@ This page documents the `FrmLevel.cs` file and what it interacts with.
 4. [Saving and Loading](#saving-and-loading)
 5. [Keyboard Controls](#keyboard-controls)
 6. [Pause Menu](#pause-menu)
+7. [Body Cleanup](#body-cleanup)
 
 ## Overview
 
@@ -61,4 +62,18 @@ The Pause Menu can be accessed by pressing `Escape` on your keyboard, which will
 
 # Battle
 
+## Introduction
+
+## Table of Contents
+1. [Overview](#overview)
+
+## Overview
+
 # Character Selection
+
+## Introduction
+
+## Table of contents
+1. [Overview](#overview)
+
+## Overview
