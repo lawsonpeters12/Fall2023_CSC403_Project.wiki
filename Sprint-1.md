@@ -62,7 +62,7 @@ The Pause Menu can be accessed by pressing `Escape` on your keyboard, which will
 
 Due to the enemies being hardcoded, the body cleanup was more difficult than it lead on. The function takes an enemy parameter and runs the `this.Invalidate()` function from the `System.Windows.Forms` library after comparing to find out which enemy needs to be deleted. The images attached to that enemy are set to empty and the collider box is moved off the screen so the player cannot reengage in battle. 
 
-It was decided this was the best place to insert the `FormWinScreen` function as the Body Cleanup will only be called if the enemy's health is equal to or below zero.
+It was decided this was the best place to insert the `FormWinScreen` function as the Body Cleanup will only be called if the enemy's health is equal to or below zero, indicating that you won the game.
 
 # Battle
 
