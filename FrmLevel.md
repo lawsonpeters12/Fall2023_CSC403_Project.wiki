@@ -11,7 +11,7 @@ This documents the `FrmLevel.cs` file, the primary form the game is played on.
 
 ## Overview
 
-The `FrmLevel` class is a Windows Forms application that contains the starting level in the game. The level contains the user's character, enemy characters, and walls. It handles user movements, collisions with walls, and collisions with enemies. The form initiates a battle between the p and the enemy when a collision occurs. 
+The `FrmLevel` class is a Windows Forms application that contains the starting level in the game. The level contains the user's character, enemy characters, and walls. It handles user movements, collisions with walls, and collisions with enemies. The form initiates a battle between the player and the enemy when a collision occurs. 
 
 ## Key Components
 
