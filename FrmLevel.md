@@ -1,5 +1,5 @@
 ## Introduction
-This documents the `FrmLevel.cs` file.
+This documents the `FrmLevel.cs` file and what it interacts with.
 
 ## Table of Contents
 
@@ -8,6 +8,7 @@ This documents the `FrmLevel.cs` file.
 3. [Usage](#usage)
 4. [Saving and Loading](#saving-and-loading)
 5. [Keyboard Controls](#keyboard-controls)
+6. [Pause Menu](#pause-menu)
 
 ## Overview
 
@@ -41,9 +42,16 @@ The program supports saving and loading game states using the save file 'Save.tx
 
 - **Movement Keys (Up Arrow, Down Arrow, Left Arrow, Right Arrow, W, A, S, D)**: Move the player's character. Orthogonal and Diagonal movement is supported.
 - **I**: Open the inventory form. Contains the items of the player and an X button to close inventory.
-- **Escape**: Opens the Pause Form and pauses the game. The Pause Form contains buttons for `Exit`, `Resume`, `Restart`, `Save`, and `Load`. 
-    The Exit button closes the program. 
-    The Resume button closes the Pause Form and un-pauses the game. 
-    The Restart button initializes a new `FrmLevel` object and restarts the game. 
-    The Save button saves player and level attributes to `Save.txt`.
-    The Load button sets the player and level attributes to what is in the `Save.txt` file.
+- **Escape**: Opens `FormPauseMenu` and pauses the game. The PauseMenu Form contains buttons for `Exit`, `Resume`, `Restart`, `Save`, and `Load`. 
+
+## Pause Menu
+
+The Pause Menu can be accessed by pressing `Escape` on your keyboard, which will create an instance of `FormPauseMenu` and pause the game. The PauseMenu Form has the following features:
+
+-  **Exit button**: Closes the program. 
+-  **Resume button**: Closes the PauseMenu Form and un-pauses the game. 
+-  **Restart button**: initializes a new `FrmLevel` object and restarts the game. 
+-  **Save button**: Saves current player and level attributes to `Save.txt`.
+-  **Load Button**: Sets the current player and level attributes to what is in the `Save.txt` file.
+
+
