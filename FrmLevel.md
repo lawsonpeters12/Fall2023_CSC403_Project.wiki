@@ -31,7 +31,7 @@ The `FrmLevel` class is a Windows Forms application that contains the starting l
 
 ## Usage
 
-The `FrmLevel` class can be instantiated either when the player selects a character or when the user loads the game from a previous save state. The player can move the character using arrow keys or "WASD" and engage in battles with enemies by walking into them. As the player defeats enemies, they gain experience and can level up to become stronger.
+The `FrmLevel` class is instantiated either when the player selects a character or when the user loads the game from a previous save state. The player can move the character using arrow keys or "WASD" and engage in battles with enemies by walking into them. As the player defeats enemies, they gain experience and can level up to become stronger.
 
 ## Saving and Loading
 
