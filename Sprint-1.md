@@ -59,4 +59,6 @@ The Pause Menu can be accessed by pressing `Escape` on your keyboard, which will
 
 ## Body Cleanup 
 
+# Battle
 
+# Character Selection
