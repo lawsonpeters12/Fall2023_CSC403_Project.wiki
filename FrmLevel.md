@@ -42,7 +42,7 @@ The program supports saving and loading game states using the save file 'Save.tx
 
 `FrmLevel` interacts with keyboard inputs from the user. The `keysPressed` List tracks which keys are being pressed down. `FrmLevel` supports the following key inputs:
 - **Movement Keys (Up Arrow, Down Arrow, Left Arrow, Right Arrow, W, A, S, D)**: Move the player's character. Orthogonal and Diagonal movement is supported.
-- **I**: Open the inventory form. Contains the items of the player and an X button to close inventory.
+- **I**: Open the inventory form by creating an instance of `FormInventory`. Contains the items of the player and an X button to close inventory.
 - **Escape**: Opens `FormPauseMenu` and pauses the game. The PauseMenu Form contains buttons for `Exit`, `Resume`, `Restart`, `Save`, and `Load`. 
 
 ## Pause Menu
