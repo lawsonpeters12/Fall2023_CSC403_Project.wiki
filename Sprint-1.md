@@ -108,8 +108,17 @@ Inventory Menu and Pause Menu instantiation for key inputs shown below:
 The Pause Menu can be accessed by pressing `Escape` on your keyboard, which will create an instance of `FormPauseMenu` and pause the game. The PauseMenu Form has the following features:
 
 -  **Exit button**: Closes the program. 
+```
+Application.Exit()
+```
 -  **Resume button**: Closes the PauseMenu Form and un-pauses the game. 
+```
+Close()
+```
 -  **Restart button**: initializes a new `FrmLevel` object and restarts the game. 
+```
+Application.Restart()
+```
 -  **Save button**: Saves current player and level attributes to `Save.txt`.
 -  **Load Button**: Sets the current player and level attributes to what is in the `Save.txt` file.
 
@@ -120,6 +129,38 @@ The Pause Menu can be accessed by pressing `Escape` on your keyboard, which will
 Due to the enemies being hardcoded, the body cleanup was more difficult than it led on. The function takes an enemy parameter and runs the `this.Invalidate()` function from the `System.Windows.Forms` library after comparing the parameter to each instance of the enemies to find out which enemy needs to be deleted. The images and background images attached to that enemy are set to empty and the collider box is moved off the screen so the player cannot reengage in battle. 
 
 It was decided this was the best place to insert the `FormWinScreen` function as the Body Clean Up will only be called if the enemy's health is equal to or below zero, indicating that the player won the game.
+
+```
+ public void BodyCleanUp(Enemy enemy)
+ {
+     if (enemy == bossKoolaid)
+     {
+         picBossKoolAid.Image = null;
+         picBossKoolAid.BackgroundImage = null;
+         bossKoolaid.Collider.MovePosition(0, 0);
+         this.Invalidate();
+
+         // If boss is defeated, win screen is pulled up.
+         FormWinScreen = new FormWinScreen(this);
+         FormWinScreen.Show();
+         FormWinScreen.FormBorderStyle = FormBorderStyle.None;
+     }
+     else if (enemy == enemyCheeto)
+     {
+         picEnemyCheeto.Image = null;
+         picEnemyCheeto.BackgroundImage = null;
+         enemyCheeto.Collider.MovePosition(0, 0);
+         this.Invalidate();
+     }
+     else
+     {
+         picEnemyPoisonPacket.Image = null;
+         picEnemyPoisonPacket.BackgroundImage = null; 
+         enemyPoisonPacket.Collider.MovePosition(0, 0);
+         this.Invalidate();
+     }
+ }
+```
 
 ## FormWinScreen
 
