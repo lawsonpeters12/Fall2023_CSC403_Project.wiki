@@ -14,7 +14,7 @@ This page documents the `FrmLevel.cs` file and what it interacts with.
 7. [Body Clean Up](#body-clean-up)
 8. [Form Win Screen](#form-win-screen)
 9. [Form Lose Screen](#form-lose-screen)
-10. [Losing and Winning the Game](#losing-and-winning-the-game)
+10.[Losing and Winning the Game](#losing-and-winning-the-game)
 
 
 ## Overview
