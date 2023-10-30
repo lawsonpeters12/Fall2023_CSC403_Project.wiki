@@ -212,6 +212,7 @@ The Character Select Form is the first thing the user sees when they run the pro
                 this.Invalidate();
             }
 ```
+-Lawson Peters
 
 
 # Battle Character
