@@ -43,7 +43,7 @@ The `FrmLevel` class is instantiated either when the player selects a character 
 
 ## Saving and Loading
 
-The program supports saving and loading game states using the save file `Save.txt`. When the `Save` button is pressed in a menu, `SaveGameState` gathers and saves the player's character, health, position, level, experience, and the defeat status of enemies. This information is then recalled with `GetSaveInfo` when a `Load` button is pressed, and the all save information is restored using `LoadGameSate`. Implemented by Michael Hebert
+The program supports saving and loading game states using the save file `Save.txt`. When the `Save` button is pressed in a menu, `SaveGameState` gathers and saves the player's character, health, position, level, experience, and the defeat status of enemies. This information is then recalled with `GetSaveInfo` when a `Load` button is pressed, and the all save information is restored using `LoadGameSate`. Created by Michael Hebert along with Lawson Peters.
 
 ## Keyboard Controls
 
@@ -102,46 +102,76 @@ To avoid having the player stuck in the `FrmLevel` window indefinitely, `FormWin
 
 
 
-# FrmBattle
+# Battle
 
 ## Introduction
 
-This section documents the FrmBattle form and the battle mechanics.
+FrmBattle Windows form and BattleCharacter
 ## Table of Contents
 1. [Overview](#overview)
 2. [Usage](#usage)
-3. [The Battle Screen](#the-battle-screen)
-4. [Health](#health)
-5. [Experience](#experience)
-6. [Experience Level](#experience-level)
+3. [FrmBattle](#frmbattle)
+4. [BattleCharacter](#battlecharacter)
 
 ## Overview
 
-The enemy battle screen is built on the `FrmBattle` Windows form along with the `BattleCharacter` character class. The battle screen is called when the player character collides with an enemy. Upon entering the battle screen, the player is presented with their character's health, current experience, and level along with an attack button on the left. On the right, their opponent's health and level are shown. This information is stored for each character with either the `Player` or `Enemy` class.
+Enemy battles are built on the `FrmBattle` Windows form along with the `BattleCharacter` character class. The battle screen is called when the player character collides with an enemy inside of the level. Upon entering the battle screen, the player is presented with their character on the left with their current health, experience, and level along with an "Attack" button. On the right, their opponent is shown with their health and level. Attributes for both the player and enemy are stored using a central character class called `BattleCharacter`. This class governs health, damage, and experience level.
 
 ## Usage
 
-The sole usage of `FrmBattle` is to allow the user to fight enemies. The user is able to press an "Attack" button to allow a turn to happen. Once a turn happens, both the player and enemy's `Health` is depleted based upon their `strength` attribute.
+The battle screen is displayed whenever the player collides with an enemy. This screen how the player character is able to attack the enemy characters. The player can then click the "Attack" button which will cause damage to occur to both the user and enemy. The battle is over once either character reaches zero health points. Upon a victory the battle screen will close and allow the user to continue their game. Upon a loss, the player will be prompted to either load a save or exit the game.
 
-## The Battle Screen
+## FrmBattle
 
-The battle screen is what the player sees when `FrmBattle` is called. It is how the player is able to fight with enemies present in the level. The battle screen shows the player their:
-1. Health
-2. Experience
-3. Experience Level
+This Windows form is responsible for all battle mechanics in the game. When `FrmBattle` is called, a window pops up that displays health bars, experience bars, levels, and the "Attack" button. The health and experience bars are updated by `UpdateHealthBars` and `UpdateExperienceBars`, respectively. Upon clicking the attack button, `btnAttack_Click` is called.
 
-The player is also presented with a picture of their character and the enemy they are fighting. The enemy's health and level is also shown.
-## Health
+### `btnAttack_Click`
+
+Whenever the "Attack" button is clicked, this function is called. This function is responsible for updating health bars and checking for a win or lose condition.
+
+#### Win Conditions
+A win condition happens whenever the enemy character reaches zero health points. Upon a win, several things occur:
+- `experienceGain` is calculated by `5 * enemy.MaxHealth`
+- `experienceGain` is added to the player
+```
+player.AddExperience(experienceGain);
+```
+- the player's level is updated
+- `enemy.isDefeated` is set to `true`
+- The player's health is increased to its maximum
+- The form is closed
+
+#### Lose Condtions
+A lose condtion happens whenever the player character reaches zero health points. Upon a lose, the Windows form `FormLoseScreen is displayed, prompting the user to either load from a pervious save or exit the game.
 
 
+### `UpdateHealthBars`
 
-## Experience
+This function is responsible for keeping the health bars sized appropriately below the player and enemy pictures in a battle. `UpdateHealthBars` is called whenever the "Attack" button is clicked so that an accurate display of current health is available to the user.
 
+### `UpdateExperienceBars`
 
+This function is responsible for keeping the player's experience bar sized appropriately below the player's picture. It is also responsible for displaying the current level of both the player and enemy, giving the user an idea of how difficult a battle will be. `UpdateExperienceBars` is called whenever `FrmBattle` is being setup as the experience bars and level will not need to be updating during a battle.
 
-## Experience Level
+## BattleCharacter
 
+This class is what. Instances of this class will have the attributes `Experience`, `Level`, `Health`, `MaxHealth`, `strength`, and `ExperienceNeeded`. The `Player` and `Enemy` classes inherit from this class and add attributes of their own.
 
+### `AddExperience` 
+
+Increments the player's experience by `experienceGain`. Gained experience is determined by the enemies Maxhealth attribute, 5 * MaxHealth - Michael Hebert
+
+### `UpdateLevel` 
+
+Called when an enemy is defeated and after experience is added. Checks if the player is ready for a level up by comparing `Experience` to `ExperienceNeeded`. - Michael Hebert
+
+### `Player` Class
+
+might not be needed here tbh
+
+### `Enemy` Class
+
+`isDefeated`
 
 # Character Selection
 
@@ -161,3 +191,5 @@ The character select screen is built on the `FormCharacterSelect` Windows Form. 
 ## Usage
 
 The Character Select Form is the first thing the user sees when they run the program. They are shown the sprites for the 3 playable characters and given clickable buttons to choose who they wish to play as. When the user presses a button, the character associated with that button is stored as a string and passed into an instance of `FrmLevel`. The chosen character is one of the attributes that can be `Saved` and `Loaded`
+
+# Battle Character
