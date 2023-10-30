@@ -195,7 +195,7 @@ FrmBattle Windows form and BattleCharacter
 
 Enemy battles are built on the `FrmBattle` Windows form along with the `BattleCharacter` character class. The battle screen is called when the player character collides with an enemy inside of the level. Upon entering the battle screen, the player is presented with their character on the left with their current health, experience, and level along with an "Attack" button. On the right, their opponent is shown with their health and level. Attributes for both the player and enemy are stored using a central character class called `BattleCharacter`. This class governs health, damage, and experience level.
 
-https://github.com/lawsonpeters12/Fall2023_CSC403_Project/blob/dev/Project/Fall2020_CSC403_Project/Resources/battle%20form%20example.PNG
+![](https://github.com/lawsonpeters12/Fall2023_CSC403_Project/blob/dev/Project/Fall2020_CSC403_Project/Resources/battle%20form%20example.PNG)
 
 ## Battle Usage
 
