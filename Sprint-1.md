@@ -100,7 +100,12 @@ To avoid having the player stuck in the `FrmLevel` window indefinitely, `FormWin
 This section documents the Character Select screen for the game.
 ## Table of contents
 1. [Overview](#overview)
+2. [Usage](#usage)
 
 ## Overview
 
 The character select screen is built on the `FormCharacterSelect` Windows Form. It is the first form instantiated when the program is run. The form consists of a background image of the 3 playable characters: `Peter`, `The Sponge`, and `Wormy`. There are buttons associated for each of these characters. When the user presses one of these buttons, an instance of `FrmLevel` is created with the chosen Character passed as a parameter. The Character Select Form is then closed.
+
+## Usage
+
+The Character Select Form is the first thing the user sees when they run the program. They are shown the sprites for the 3 playable characters and given clickable buttons to choose who they wish to play as. When the user presses a button, the character associated with that button is stored as a string and passed into an instance of `FrmLevel`. The chosen character is one of the attributes that can be `Saved` and `Loaded`
