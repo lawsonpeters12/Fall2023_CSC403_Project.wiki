@@ -55,6 +55,16 @@ private void FrmLevel_KeyUp(object sender, KeyEventArgs e)
     player.ResetMoveSpeed();
 }
 ```
+```
+private void FrmLevel_KeyDown(object sender, KeyEventArgs e)
+    {
+     // keysPressed tracks all keys currently being held down
+    if (!keysPressed.Contains(e.KeyCode))
+        {
+            keysPressed.Add(e.KeyCode);
+        }
+```
+
 
 
 `FrmLevel` supports the following key inputs:
