@@ -67,9 +67,18 @@ Due to the enemies being hardcoded, the body cleanup was more difficult than it 
 
 It was decided this was the best place to insert the `FormWinScreen` function as the Body Clean Up will only be called if the enemy's health is equal to or below zero, indicating that the player won the game.
 
+## FormWinScreen
+
+FormWinScreen initializes a `Windows.System` form that has buttons that allows the player to Exit the game. The exit button leverages `Application.Exit()` function to close the `frmLevel` window. `FormWinScreen` is called when the `BodyCleanup` method is called with the final boss as the parameter.
+ 
+## FormLoseScreen
+
+FormLoseScreen initializes a `Windows.System` form that has buttons that allows the player to Exit the game or load a game from the user's last save. The exit button leverages `Application.Exit()` function to close the `frmLevel` window. `FormWinScreen` is called when the `BodyCleanup` method is called with the final boss as the parameter.
+
 ## Losing and Winning Game 
 
 To avoid having the player stuck in the `FrmLevel` window indefinitely, `FormWinScreen` and `FormLoseScreen` are called when their specific conditions are met. When the player health drops below 0 during a battle, the `FormLoseScreen` method is called which allows the user to select between loading the last save they made or exiting the program. If the player successfully lowers the 'FinalBoss' health below 0 during the 'FinalBoss' battle, the `FormWinScreen` method is called which allows the user to choose to either exit the game or load their last saved game.
+
 
 
 # Battle
