@@ -48,11 +48,12 @@ The program supports saving and loading game states using the save file `Save.tx
 ## Keyboard Controls
 
 `FrmLevel` interacts with keyboard inputs from the user. The `keysPressed` List tracks which keys are being pressed down. This is done through the `FrmLevel_KeyDown` and `FrmLevel_KeyUp` functions. Whenever a key is pressed, it is added to `keysPressed`, and when it is released, it is removed from the list. It is implemented as shown below:
-```        private void FrmLevel_KeyUp(object sender, KeyEventArgs e)
-        {
-            keysPressed.Remove(e.KeyCode);
-            player.ResetMoveSpeed();
-        }
+```        
+private void FrmLevel_KeyUp(object sender, KeyEventArgs e)
+{
+    keysPressed.Remove(e.KeyCode);
+    player.ResetMoveSpeed();
+}
 ```
 
 
