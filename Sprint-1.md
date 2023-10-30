@@ -12,8 +12,8 @@ This page documents the `FrmLevel.cs` file and what it interacts with.
 5. [Keyboard Controls](#keyboard-controls)
 6. [Pause Menu](#pause-menu)
 7. [Body Clean Up](#body-clean-up)
-8. [FormLoseScreen](#formlosescreen)
-9. [FormWinScreen](#formwinscreen)
+8. [FormWinScreen](#formwinscreen)
+9. [FormLoseScreen](#formlosescreen)
 10. [Losing and Winning Game](#losing-and-winning-game)
 
 
