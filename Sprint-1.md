@@ -43,7 +43,20 @@ The program supports saving and loading game states using the save file `Save.tx
 
 ## Keyboard Controls
 
-`FrmLevel` interacts with keyboard inputs from the user. The `keysPressed` List tracks which keys are being pressed down. `FrmLevel` supports the following key inputs:
+`FrmLevel` interacts with keyboard inputs from the user. The `keysPressed` List tracks which keys are being pressed down. This is done through the `FrmLevel_KeyDown` and `FrmLevel_KeyUp` functions, shown below.`        private void FrmLevel_KeyUp(object sender, KeyEventArgs e)
+        {
+            keysPressed.Remove(e.KeyCode);
+            player.ResetMoveSpeed();
+        }`
+`        private void FrmLevel_KeyDown(object sender, KeyEventArgs e)
+        {
+            // keysPressed tracks all keys currently being held down
+            if (!keysPressed.Contains(e.KeyCode))
+            {
+                keysPressed.Add(e.KeyCode);
+            }
+`
+`FrmLevel` supports the following key inputs:
 - **Movement Keys (Up Arrow, Down Arrow, Left Arrow, Right Arrow, W, A, S, D)**: Move the player's character. Orthogonal and Diagonal movement is supported.
 - **I**: Open the inventory form by creating an instance of `FormInventory`. Contains the items of the player and an X button to close inventory.
 - **Escape**: Opens `FormPauseMenu` and pauses the game. The PauseMenu Form contains buttons for `Exit`, `Resume`, `Restart`, `Save`, and `Load`. 
