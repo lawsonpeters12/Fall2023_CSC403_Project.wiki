@@ -214,7 +214,7 @@ The Character Select Form is the first thing the user sees when they run the pro
             }
 ```
 
-Whenever the player enters combat with an enemy, an instance of `FrmBattle` is created. The user's character is passed as a parameter into the form. The `picPlayer` PictureBox in the `FrmBattle` form is set to an image of the player's character in the `Setup` function in `FrmBattle.cs`.
+Whenever the player collides with an enemy, an instance of `FrmBattle` is created. The user's character is passed as a parameter into the form. The `picPlayer` PictureBox in the `FrmBattle` form is set to an image of the player's character in the `Setup` function in `FrmBattle.cs`.
 
 
 # Battle Character
