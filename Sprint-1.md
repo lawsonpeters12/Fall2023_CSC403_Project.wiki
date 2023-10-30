@@ -109,15 +109,15 @@ The Pause Menu can be accessed by pressing `Escape` on your keyboard, which will
 
 -  **Exit button**: Closes the program. 
 ```
-Application.Exit()
+Application.Exit();
 ```
 -  **Resume button**: Closes the PauseMenu Form and un-pauses the game. 
 ```
-Close()
+Close();
 ```
 -  **Restart button**: initializes a new `FrmLevel` object and restarts the game. 
 ```
-Application.Restart()
+Application.Restart();
 ```
 -  **Save button**: Saves current player and level attributes to `Save.txt`.
 -  **Load Button**: Sets the current player and level attributes to what is in the `Save.txt` file.
