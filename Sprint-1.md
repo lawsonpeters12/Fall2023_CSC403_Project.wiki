@@ -190,6 +190,28 @@ The character select screen is built on the `FormCharacterSelect` Windows Form. 
 
 ## Usage
 
-The Character Select Form is the first thing the user sees when they run the program. They are shown the sprites for the 3 playable characters and given clickable buttons to choose who they wish to play as. When the user presses a button, the character associated with that button is stored as a string and passed into an instance of `FrmLevel`. The chosen character is one of the attributes that can be `Saved` and `Loaded`
+The Character Select Form is the first thing the user sees when they run the program. They are shown the sprites for the 3 playable characters and given clickable buttons to choose who they wish to play as. When the user presses a button, the character associated with that button is stored as a string and passed into an instance of `FrmLevel`. The chosen character is one of the attributes that can be `Saved` and `Loaded`. When `FrmLevel` is instantiated, the `picPlayer` PictureBox is set to the image of the chosen character. This is implemented in the `FrmLevel_Load` method of the `FrmLevel.cs` file as shown below:
+```
+            // Sets the image of the player's character to whoever was chosen in Character Select
+            if (Character == "Peter")
+            {
+                picPlayer.Image = picPeter;
+                picPlayer.SizeMode = PictureBoxSizeMode.StretchImage;
+                this.Invalidate();
+            }
+            else if (Character == "The Sponge")
+            {
+                picPlayer.Image = picSponge;
+                picPlayer.SizeMode = PictureBoxSizeMode.StretchImage;
+                this.Invalidate();
+            }
+            else if (Character == "Wormy")
+            {
+                picPlayer.Image = picWormy;
+                picPlayer.SizeMode = PictureBoxSizeMode.StretchImage;
+                this.Invalidate();
+            }
+```
+
 
 # Battle Character
