@@ -5,9 +5,9 @@ This page documents the `FrmLevel.cs` file and what it interacts with.
 
 ## Table of Contents
 
-1. [Overview](#overview)
+1. [FrmLevel Overview](#frmlevel-overview)
 2. [Key Components](#key-components)
-3. [Usage](#usage)
+3. [FrmLevel Usage](#frmlevel-usage)
 4. [Saving and Loading](#saving-and-loading)
 5. [Keyboard Controls](#keyboard-controls)
 6. [Pause Menu](#pause-menu)
@@ -17,7 +17,7 @@ This page documents the `FrmLevel.cs` file and what it interacts with.
 10. [Losing and Winning Game](#losing-and-winning-game)
 
 
-## Overview
+## FrmLevel Overview
 
 The `FrmLevel` class is a Windows Forms application that contains the starting level in the game. The level contains the user's character, enemy characters, and walls. It handles user movements, collisions with walls, and collisions with enemies. The form initiates a battle between the player and the enemy when a collision occurs. 
 
@@ -37,13 +37,25 @@ The `FrmLevel` class is a Windows Forms application that contains the starting l
 - The form includes walls across the map that restrict character movements.
 - The `walls` array contains the wall positions and colliders.
 
-## Usage
+## FrmLevel Usage
 
 The `FrmLevel` class is instantiated either when the player selects a character or when the user loads the game from a previous save state. The player can move the character using arrow keys or "WASD" and engage in battles with enemies by walking into them. As the player defeats enemies, they gain experience and can level up to become stronger.
 
 ## Saving and Loading
 
 The program supports saving and loading game states using the save file `Save.txt`. When the `Save` button is pressed in a menu, `SaveGameState` gathers and saves the player's character, health, position, level, experience, and the defeat status of enemies. This information is then recalled with `GetSaveInfo` when a `Load` button is pressed, and the all save information is restored using `LoadGameSate`. Created by Michael Hebert along with Lawson Peters.
+Example code snippet of save function bound to button "K" and load function bound to button "L" inside of FrmLevel:
+```
+switch (e.KeyCode)
+{
+    case Keys.K:
+        SaveGameState();
+        break;
+    case Keys.L:
+        LoadGameState();
+        break;
+}
+```
 
 ## Keyboard Controls
 
@@ -125,16 +137,16 @@ To avoid having the player stuck in the `FrmLevel` window indefinitely, `FormWin
 
 FrmBattle Windows form and BattleCharacter
 ## Table of Contents
-1. [Overview](#overview)
-2. [Usage](#usage)
+1. [Battle Overview](#battle-overview)
+2. [Battle Usage](#battle-usage)
 3. [FrmBattle](#frmbattle)
 4. [BattleCharacter](#battlecharacter)
 
-## Overview
+## Battle Overview
 
 Enemy battles are built on the `FrmBattle` Windows form along with the `BattleCharacter` character class. The battle screen is called when the player character collides with an enemy inside of the level. Upon entering the battle screen, the player is presented with their character on the left with their current health, experience, and level along with an "Attack" button. On the right, their opponent is shown with their health and level. Attributes for both the player and enemy are stored using a central character class called `BattleCharacter`. This class governs health, damage, and experience level.
 
-## Usage
+## Battle Usage
 
 The battle screen is displayed whenever the player collides with an enemy. This screen how the player character is able to attack the enemy characters. The player can then click the "Attack" button which will cause damage to occur to both the user and enemy. The battle is over once either character reaches zero health points. Upon a victory the battle screen will close and allow the user to continue their game. Upon a loss, the player will be prompted to either load a save or exit the game.
 
@@ -211,17 +223,17 @@ Enemy enemy = new Enemy(position, collider, level, isDefeated);
 
 This section documents the Character Select screen for the game.
 ## Table of contents
-1. [Overview](#overview)
-2. [Usage](#usage)
+1. [Character Overview](#character-overview)
+2. [Character Usage](#character-usage)
 
-## Overview
+## Character Overview
 
 The character select screen is built on the `FormCharacterSelect` Windows Form. It is the first form instantiated when the program is run. The form consists of a background image of the 3 playable characters: `Peter`, `The Sponge`, and `Wormy`. There are buttons associated for each of these characters. When the user presses one of these buttons, an instance of `FrmLevel` is created with the chosen Character passed as a parameter. The Character Select Form is then closed.
 
 ![](https://github.com/lawsonpeters12/Fall2023_CSC403_Project/blob/dev/Project/Fall2020_CSC403_Project/Resources/charselectfinished.png)
 Implemented by Lawson Peters
 
-## Usage
+## Character Usage
 
 The Character Select Form is the first thing the user sees when they run the program. They are shown the sprites for the 3 playable characters and given clickable buttons to choose who they wish to play as. When the user presses a button, the character associated with that button is stored as a string and passed into an instance of `FrmLevel`. The chosen character is one of the attributes that can be `Saved` and `Loaded`. When `FrmLevel` is instantiated, the `picPlayer` PictureBox is set to the image of the chosen character. This is implemented in the `FrmLevel_Load` method of the `FrmLevel.cs` file as shown below:
 ```
