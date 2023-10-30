@@ -21,6 +21,8 @@ This page documents the `FrmLevel.cs` file and what it interacts with.
 
 The `FrmLevel` class is a Windows Forms application that contains the starting level in the game. The level contains the user's character, enemy characters, and walls. It handles user movements, collisions with walls, and collisions with enemies. The form initiates a battle between the player and the enemy when a collision occurs. 
 
+![](https://github.com/lawsonpeters12/Fall2023_CSC403_Project/blob/dev/Project/Fall2020_CSC403_Project/Resources/Level%20Form%20example.png)
+
 ## Key Components
 
 ### Player
@@ -111,6 +113,8 @@ The Pause Menu can be accessed by pressing `Escape` on your keyboard, which will
 -  **Save button**: Saves current player and level attributes to `Save.txt`.
 -  **Load Button**: Sets the current player and level attributes to what is in the `Save.txt` file.
 
+![](https://github.com/lawsonpeters12/Fall2023_CSC403_Project/blob/dev/Project/Fall2020_CSC403_Project/Resources/Pause%20Menu%20example.png)
+
 ## Body Clean Up 
 
 Due to the enemies being hardcoded, the body cleanup was more difficult than it led on. The function takes an enemy parameter and runs the `this.Invalidate()` function from the `System.Windows.Forms` library after comparing the parameter to each instance of the enemies to find out which enemy needs to be deleted. The images and background images attached to that enemy are set to empty and the collider box is moved off the screen so the player cannot reengage in battle. 
@@ -145,6 +149,8 @@ FrmBattle Windows form and BattleCharacter
 ## Battle Overview
 
 Enemy battles are built on the `FrmBattle` Windows form along with the `BattleCharacter` character class. The battle screen is called when the player character collides with an enemy inside of the level. Upon entering the battle screen, the player is presented with their character on the left with their current health, experience, and level along with an "Attack" button. On the right, their opponent is shown with their health and level. Attributes for both the player and enemy are stored using a central character class called `BattleCharacter`. This class governs health, damage, and experience level.
+
+https://github.com/lawsonpeters12/Fall2023_CSC403_Project/blob/dev/Project/Fall2020_CSC403_Project/Resources/battle%20form%20example.PNG
 
 ## Battle Usage
 
