@@ -165,10 +165,14 @@ It was decided this was the best place to insert the `FormWinScreen` function as
 ## FormWinScreen
 
 FormWinScreen initializes a `Windows.System` form that has buttons that allows the player to Exit the game. The exit button leverages `Application.Exit()` function to close the `frmLevel` window. `FormWinScreen` is called when the `BodyCleanup` method is called with the final boss as the parameter.
+
+![](https://github.com/lawsonpeters12/Fall2023_CSC403_Project/blob/dev/Project/Fall2020_CSC403_Project/Resources/win%20screen%20example.png)
  
 ## FormLoseScreen
 
 FormLoseScreen initializes a `Windows.System` form that has buttons that allows the player to Exit the game or load a game from the user's last save. The exit button leverages `Application.Exit()` function to close the `frmLevel` window. `FormWinScreen` is called when the `BodyCleanup` method is called with the final boss as the parameter.
+
+![](https://github.com/lawsonpeters12/Fall2023_CSC403_Project/blob/dev/Project/Fall2020_CSC403_Project/Resources/lose%20screen%20example.PNG)
 
 ## Losing and Winning Game 
 
