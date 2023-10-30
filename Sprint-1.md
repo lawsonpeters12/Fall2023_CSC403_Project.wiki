@@ -172,23 +172,38 @@ This function is responsible for keeping the player's experience bar sized appro
 
 ## BattleCharacter
 
-This class is what. Instances of this class will have the attributes `Experience`, `Level`, `Health`, `MaxHealth`, `strength`, and `ExperienceNeeded`. The `Player` and `Enemy` classes inherit from this class and add attributes of their own.
+This class governs the attributes of characters that will enter a battle. Instances of this class will have the base attributes `Experience`, `Level`, `Health`, `MaxHealth`, `strength`, and `ExperienceNeeded`. A battle character's position, a collider, and their level are taken as instance variables. The `Player` and `Enemy` classes inherit from this class and add attributes of their own.
+
+```
+BattleCharacter character = new BattleCharacter(position, collider, level);
+```
 
 ### `AddExperience` 
 
-Increments the player's experience by `experienceGain`. Gained experience is determined by the enemies Maxhealth attribute, 5 * MaxHealth - Michael Hebert
+Called whenever the player should get experience points. This function takes the argument `experienceGain` and increments the player's experience by that value. Created by Michael Hebert
+```
+player.AddExperience(experienceGain);
+```
 
 ### `UpdateLevel` 
 
-Called when an enemy is defeated and after experience is added. Checks if the player is ready for a level up by comparing `Experience` to `ExperienceNeeded`. - Michael Hebert
+Called when an enemy is defeated and after experience is added. Checks if the player is ready for a level up by comparing their current `Experience` value to `ExperienceNeeded` for a level up. Takes no arguments. Created by Michael Hebert
+```
+player.UpdateLevel();
+```
 
 ### `Player` Class
-
-might not be needed here tbh
+Inherit all attributes and functions from `BattleCharacter`. Instances of this class are able to be controlled.
+```
+Player player = new Player(position, collider, level);
+```
 
 ### `Enemy` Class
 
-`isDefeated`
+Inherits all values from `BattleCharacter`. Adds an enemy image, `Img` and a background `Color` to battles with this enemy as attributes. Adds Boolean instance variable `isDefeated` as a flag for whether or not to render the enemy on the level screen.
+```
+Enemy enemy = new Enemy(position, collider, level, isDefeated);
+```
 
 # Character Selection
 
