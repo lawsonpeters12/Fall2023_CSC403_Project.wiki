@@ -43,7 +43,11 @@ The `FrmLevel` class is instantiated either when the player selects a character 
 
 ## Saving and Loading
 
-The program supports saving and loading game states using the save file `Save.txt`. When the `Save` button is pressed, it gathers and saves the player's character, health, position, level, experience, and the defeat status of enemies. When the `Load` button is pressed, the level and player attributes are set what's in the save file.
+The program supports saving and loading game states using the save file `Save.txt`. When the `Save` button is pressed in a menu, `SaveGameState` gathers and saves the player's character, health, position, level, experience, and the defeat status of enemies. This information is then recalled with `GetSaveInfo` when a `Load` button is pressed, and the all save information is restored using `LoadGameSate`.
+
+```
+
+```
 
 ## Keyboard Controls
 
