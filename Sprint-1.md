@@ -103,4 +103,4 @@ This section documents the Character Select screen for the game.
 
 ## Overview
 
-The character select screen is built on the `FormCharacterSelect` Windows Form. It is the first form instantiated when the program is run. The form consists of a background image of the 3 playable characters: "Peter", "The Sponge", and "Wormy". There are buttons associated for each of these characters. When the user presses one of these buttons, FrmLevel is instantiated with the chosen Character passed as the parameter. The character select screen is then hidden.
+The character select screen is built on the `FormCharacterSelect` Windows Form. It is the first form instantiated when the program is run. The form consists of a background image of the 3 playable characters: `Peter`, `The Sponge`, and `Wormy`. There are buttons associated for each of these characters. When the user presses one of these buttons, an instance of `FrmLevel` is created with the chosen Character passed as a parameter. The Character Select Form is then closed.
