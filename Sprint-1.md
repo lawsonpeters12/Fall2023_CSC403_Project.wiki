@@ -68,9 +68,10 @@ private void FrmLevel_KeyDown(object sender, KeyEventArgs e)
 
 
 `FrmLevel` supports the following key inputs:
-- **Movement Keys (Up Arrow, Down Arrow, Left Arrow, Right Arrow, W, A, S, D)**: Move the player's character. Orthogonal and Diagonal movement is supported. To move orthogonally, hold down 1 direction key. To move diagonally, hold down 2 movement keys simultaneously. For example, holding down "W" and "A" will move your character in the up-left diagonal direction.
+- **Movement Keys (Up Arrow, Down Arrow, Left Arrow, Right Arrow, W, A, S, D)**: Move the player's character. Orthogonal and Diagonal movement is supported. To move orthogonally, hold down 1 direction key. To move diagonally, hold down 2 movement keys simultaneously. For example, holding down "W" and "A" will move your character in the up-left diagonal direction. Implemented by Lawson Peters
 - **I**: Open the inventory form by creating an instance of `FormInventory`. Contains the items of the player and an X button to close inventory.
 - **Escape**: Opens `FormPauseMenu` and pauses the game. The PauseMenu Form contains buttons for `Exit`, `Resume`, `Restart`, `Save`, and `Load`. 
+These features are implemented in the `FrmLevel_KeyDown` method in `FrmLevel.cs`.
 
 ## Pause Menu
 
