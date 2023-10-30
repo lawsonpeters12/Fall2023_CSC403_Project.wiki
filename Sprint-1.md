@@ -26,7 +26,7 @@ The `FrmLevel` class is a Windows Forms application that contains the starting l
 ### Player
 - The `player` represents the main character controlled by the user.
 - It can move in different directions controlled by the user and initiate battles with enemies.
-- The player's `Character`, `Health`, `Location`, and `Experience` are tracked.
+- The player's `Character`, `Health`, `Location`, `Experience`, and 'Level' are tracked.
 
 ### Enemies
 - The form is initialized with three enemies: `enemyPoisonPacket`, `bossKoolaid`, and `enemyCheeto`.
@@ -43,11 +43,7 @@ The `FrmLevel` class is instantiated either when the player selects a character 
 
 ## Saving and Loading
 
-The program supports saving and loading game states using the save file `Save.txt`. When the `Save` button is pressed in a menu, `SaveGameState` gathers and saves the player's character, health, position, level, experience, and the defeat status of enemies. This information is then recalled with `GetSaveInfo` when a `Load` button is pressed, and the all save information is restored using `LoadGameSate`.
-
-```
-
-```
+The program supports saving and loading game states using the save file `Save.txt`. When the `Save` button is pressed in a menu, `SaveGameState` gathers and saves the player's character, health, position, level, experience, and the defeat status of enemies. This information is then recalled with `GetSaveInfo` when a `Load` button is pressed, and the all save information is restored using `LoadGameSate`. Implemented by Michael Hebert
 
 ## Keyboard Controls
 
@@ -106,14 +102,46 @@ To avoid having the player stuck in the `FrmLevel` window indefinitely, `FormWin
 
 
 
-# Battle
+# FrmBattle
 
 ## Introduction
 
+This section documents the FrmBattle form and the battle mechanics.
 ## Table of Contents
 1. [Overview](#overview)
+2. [Usage](#usage)
+3. [The Battle Screen](#the-battle-screen)
+4. [Health](#health)
+5. [Experience](#experience)
+6. [Experience Level](#experience-level)
 
 ## Overview
+
+The enemy battle screen is built on the `FrmBattle` Windows form along with the `BattleCharacter` character class. The battle screen is called when the player character collides with an enemy. Upon entering the battle screen, the player is presented with their character's health, current experience, and level along with an attack button on the left. On the right, their opponent's health and level are shown. This information is stored for each character with either the `Player` or `Enemy` class.
+
+## Usage
+
+The sole usage of `FrmBattle` is to allow the user to fight enemies. The user is able to press an "Attack" button to allow a turn to happen. Once a turn happens, both the player and enemy's `Health` is depleted based upon their `strength` attribute.
+
+## The Battle Screen
+
+The battle screen is what the player sees when `FrmBattle` is called. It is how the player is able to fight with enemies present in the level. The battle screen shows the player their:
+1. Health
+2. Experience
+3. Experience Level
+
+The player is also presented with a picture of their character and the enemy they are fighting. The enemy's health and level is also shown.
+## Health
+
+
+
+## Experience
+
+
+
+## Experience Level
+
+
 
 # Character Selection
 
