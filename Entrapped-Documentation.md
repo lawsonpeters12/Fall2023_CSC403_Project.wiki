@@ -48,19 +48,11 @@ The `FrmLevel` class is instantiated either when the player selects a character 
 
 ## Saving and Loading
 
-The program supports saving and loading game states using the save file `Save.txt`. When the `Save` button is pressed in a menu, `SaveGameState` gathers and saves the player's character, health, position, level, experience, and the defeat status of enemies. This information is then recalled with `GetSaveInfo` when a `Load` button is pressed, and the all save information is restored using `LoadGameSate`. Created by Michael Hebert along with Lawson Peters.
-Example code snippet of save function bound to button "K" and load function bound to button "L" inside of FrmLevel:
-```
-switch (e.KeyCode)
-{
-    case Keys.K:
-        SaveGameState();
-        break;
-    case Keys.L:
-        LoadGameState();
-        break;
-}
-```
+The program supports saving and loading game states using the 3 different save files in json format. When the `Save` button is pressed in the pause menu, the save menu appears. The save menu allows players to save to any of the 3 different save slots available. This information is then recalled when a load button is pressed. To load the game, players can press the load button on either the title screen, pause menu, or the lose screen. Here, players can choose which save slot they wish to load from. 
+
+Saving and loading is accomplished by serializing the player character object into a json file for saving. This file is then deserialized back into the player object for loading. The game is also able to check if a save slot file exists and disallows players from choosing a load slot with no save information. 
+
+Created by Michael Hebert.
 
 ## Keyboard Controls
 
