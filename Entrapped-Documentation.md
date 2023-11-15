@@ -148,7 +148,9 @@ The player can open the map by pressing the `M` key, instantiating `FormMap`. Th
 
 ## Body Clean Up 
 
-Body Clean Up is a method in charge of deleting the PictureBoxes of the enemies after they are defeated. They will disappear for the rest of the game until a new game is initiated. 
+To remove defeated enemies from the level forms, `FrmLevelBase` includes `CleanupBody` functionality. This function will remove the enemies pictureBox as well as its collider whenever it is defeated in battle. This is accomplished by `FrmLevelBase` subscribing to an EventHandler which is invoked in `FrmBattle`. This greatly simplifies the old implementation of BodyCleanup which required a timer's ticks to check when a battle was done. 
+
+Implemented by Elena Simon and Michael Hebert.
 
 ## FormWinScreen
 
