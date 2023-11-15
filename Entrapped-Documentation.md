@@ -195,7 +195,7 @@ FrmBattle Windows form and BattleCharacter
 
 Enemy battles are built on the `FrmBattle` Windows form along with the `BattleCharacter` character class. The battle screen is called when the player character collides with an enemy inside of the level. Upon entering the battle screen, the player is presented with their character on the left with their current health, experience, and level along with an "Attack" button. On the right, their opponent is shown with their health and level. Attributes for both the player and enemy are stored using a central character class called `BattleCharacter`. This class governs health, damage, and experience level.
 
-![](https://github.com/lawsonpeters12/Fall2023_CSC403_Project/blob/dev/Project/Fall2020_CSC403_Project/Resources/battlescreenexample.PNG)
+![](https://github.com/lawsonpeters12/Fall2023_CSC403_Project/blob/dev/Project/Fall2020_CSC403_Project/Resources/battleformexample.png)
 
 ## Battle Usage
 
@@ -208,6 +208,15 @@ This Windows form is responsible for all battle mechanics in the game. When `Frm
 ### `btnAttack_Click`
 
 Whenever the "Attack" button is clicked, this function is called. This function is responsible for updating health bars and checking for a win or lose condition.
+
+### `buttonShoot_Click`
+
+If the player has a bow and at least 1 arrow in their inventory, they are presented with a button that says "Shoot Arrow". They can press this in combat to call this function, which will do a more powerful attack against the enemy and subtract 1 arrow from the player's inventory.
+
+
+### `button_heal_Click`
+
+If a player has a health potion in their inventory, they are given a "Heal" button in the battle form. If they click this button, this function is called, which increases the player's health by 15 and subtracts 1 potion from the player's inventory.
 
 #### Win Conditions
 A win condition happens whenever the enemy character reaches zero health points. Upon a win, several things occur:
