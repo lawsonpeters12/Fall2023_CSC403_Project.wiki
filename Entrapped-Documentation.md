@@ -56,7 +56,7 @@ All level forms are Windows Forms applications that contain the the levels in th
 
 To simplify level creation, the `FrmLevelBase` class was made. As the name suggests, `FrmLevelBase` serves as a base for all of the level forms in the game. As such, all level forms inherit from it instead of `Form`. `FrmLevelBase` contains all shared functions for the different level forms in the game such as movement; player, enemy, and item instantiation; saving and loading; character movement and collision; and body and item cleanup.
 
-`FrmLevelBase` allowed for the creation of many different rooms very easily. `FrmLevel` went from being 300+ lines of code to just 76 by moving all of its functions into the base form. Having all functions in the base form means that subsequent forms were able to inherit from it and use the functions without needing to have those functions inside of them. `FrmLevelBase` also includes the `Extensions` class which allows for player, enemy, and item images to be found based on which model is set on the object. This, in turn, allows for the correct images to be rendered in game.
+`FrmLevelBase` allowed for the creation of many different rooms very easily. `FrmLevel` went from being 300+ lines of code to just 76 by moving all of its functions into the base form. Having all functions in the base form means that subsequent forms were able to inherit from it and use the functions without needing to have those functions inside of them. `FrmLevelBase` also includes the `Extensions` class which specifies variables player, enemy, and item images to be found based on which model is set on the object. This, in turn, allows for the correct images to be rendered in game.
 
 Created by Michael Hebert.
 
