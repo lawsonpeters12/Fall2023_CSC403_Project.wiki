@@ -178,9 +178,14 @@ FormLoseScreen initializes a `Windows.System` form that has buttons that allows 
 
 To avoid having the player stuck in the `FrmLevel` window indefinitely, `FormWinScreen` and `FormLoseScreen` are called when their specific conditions are met. When the player health drops below 0 during a battle, the `FormLoseScreen` method is called which allows the user to select between loading the last save they made or exiting the program. If the player successfully lowers the 'FinalBoss' health below 0 during the 'FinalBoss' battle, the `FormWinScreen` method is called which allows the user to choose to either exit the game or load their last saved game.
 
+## Items
+
+## Inventory
+
 
 
 # Battle
+<img width="218" alt="inventorySprites" src="https://github.com/lawsonpeters12/Fall2023_CSC403_Project/assets/100650062/b38c055c-b8e8-4d44-9114-5b2fe7db1521">
 
 ## Introduction
 
