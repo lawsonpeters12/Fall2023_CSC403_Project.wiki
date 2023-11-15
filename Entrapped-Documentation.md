@@ -42,15 +42,17 @@ All level forms are Windows Forms applications that contain the the levels in th
 - Each wall has a unique texture assigned to it according to its respective level theme.
 - The form includes walls across the map that restrict character movements.
 - The `walls` array contains the wall positions and colliders.
+- Walls are initialized by `FrmLevelBase` instead of on a level-by-level basis as long as the walls are named sequentially of the form "picWall#" where # starts at 0 and increases with the amount of walls you have.
 
 ### Doors
 - Doors take the user from one level to the next linked level.
 - Doors are instantiated on a level-by-level basis instead of in `FrmLevelBase`.
-- Some doors, such as the front door, do not allow the player to go through them until certain conditions are met
+- Some doors, such as the front door, do not allow the player to go through them until certain conditions are met.
 
 ### Items
 - Each item in the game can be picked up by the user by walking into it.
-- Items can be used in battle or in the player's inventory
+- Items can be used in battle or in the player's inventory.
+- Items are instantiated on a level-by-level basis, allowing the programmer to place any item where they want inside of a level.
 
 ## FrmLevelBase
 
