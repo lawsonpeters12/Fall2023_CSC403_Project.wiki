@@ -40,6 +40,7 @@ The `FrmLevel` class is a Windows Forms application that contains the starting l
 - Their health and defeat status are tracked.
 
 ### Walls
+- Each wall has a unique texture assigned to it. 
 - The form includes walls across the map that restrict character movements.
 - The `walls` array contains the wall positions and colliders.
 
