@@ -1,11 +1,11 @@
-# FrmLevel
+# Level Forms
 
 ## Introduction
 This page documents the `FrmLevel.cs` file and what it interacts with.
 
 ## Table of Contents
 
-1. [FrmLevel Overview](#frmlevel-overview)
+1. [Level Forms Overview](#level-forms-overview)
 2. [Key Components](#key-components)
 3. [FrmLevelBase](#frmlevelbase)
 4. [Saving and Loading](#saving-and-loading)
@@ -20,9 +20,9 @@ This page documents the `FrmLevel.cs` file and what it interacts with.
 13. [Inventory](#inventory)
 
 
-## FrmLevel Overview
+## Level Forms Overview
 
-The `FrmLevel` class is a Windows Forms application that contains the starting level in the game. The level contains the user's character, enemy characters, and walls. It handles user movements, collisions with walls, and collisions with enemies. The form initiates a battle between the player and the enemy when a collision occurs. 
+All level forms are Windows Forms applications that contain the the levels in the game. Levels contain the user's character, enemy characters, walls, doors, and items. All level forms are based on the `FrmLevelBase` class while individual levels will create their own doors, enemies, and items. `FrmLevelBase` handles user movements, collisions with walls, and collisions with enemies. The form initiates a battle between the player and the enemy when a collision occurs. 
 
 ## Key Components
 
@@ -41,6 +41,15 @@ The `FrmLevel` class is a Windows Forms application that contains the starting l
 - Each wall has a unique texture assigned to it according to its respective level theme.
 - The form includes walls across the map that restrict character movements.
 - The `walls` array contains the wall positions and colliders.
+
+### Doors
+- Doors take the user from one level to the next linked level.
+- Doors are instantiated on a level-by-level basis instead of in `FrmLevelBase`.
+- Some doors, such as the front door, do not allow the player to go through them until certain conditions are met
+
+### Items
+- Each item in the game can be picked up by the user by walking into it.
+- Items can be used in battle or in the player's inventory
 
 ## FrmLevelBase
 
