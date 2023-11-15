@@ -87,6 +87,7 @@ The following key inputs are supported by the `FrmLevel_KeyDown` method in `FrmL
 - **Movement Keys (Up Arrow, Down Arrow, Left Arrow, Right Arrow, W, A, S, D)**: Move the player's character. Orthogonal and Diagonal movement is supported. To move orthogonally, hold down 1 direction key. To move diagonally, hold down 2 movement keys simultaneously. For example, holding down "W" and "A" will move your character in the up-left diagonal direction. Implemented by Lawson Peters
 - **I**: Open the inventory form by creating an instance of `FormInventory`. Contains the items of the player and an X button to close inventory.
 - **Escape**: Opens `FormPauseMenu` and pauses the game. The PauseMenu Form contains buttons for `Exit`, `Resume`, `Restart`, `Save`, and `Load`. 
+- **M**: Creates an instance of `FormMap`, which opens a map of the game showing what level the player is currently in and the rest of the levels.
 ```
 Inventory Menu and Pause Menu instantiation for key inputs shown below:
 
@@ -101,6 +102,11 @@ Inventory Menu and Pause Menu instantiation for key inputs shown below:
                 case Keys.I:
                     FormInventory = new FormInventory();
                     FormInventory.Show();
+                    break;
+                // Opens Map if M key is pressed.
+                case Keys.M:
+                    Map = new FormMap(player, LevelName);
+                    Map.Show();
                     break;
             }
 ```
