@@ -119,7 +119,6 @@ Inventory Menu and Pause Menu instantiation for key inputs shown below:
 
 The Pause Menu can be accessed by pressing `Escape` on your keyboard, which will create an instance of `FormPauseMenu` and pause the game. The PauseMenu Form has the following features:
 
-![](https://github.com/lawsonpeters12/Fall2023_CSC403_Project/blob/dev/Project/Fall2020_CSC403_Project/Resources/pausemenuexample.PNG)
 
 -  **Exit button**: Closes the program. 
 ```
@@ -136,7 +135,7 @@ Application.Restart();
 -  **Save button**: Saves current player and level attributes to `Save.txt`.
 -  **Load Button**: Sets the current player and level attributes to what is in the `Save.txt` file.
 
-![](https://github.com/lawsonpeters12/Fall2023_CSC403_Project/blob/dev/Project/Fall2020_CSC403_Project/Resources/Pause%20Menu%20example.png)
+![](https://github.com/lawsonpeters12/Fall2023_CSC403_Project/blob/dev/Project/Fall2020_CSC403_Project/Resources/pausemenuexample.PNG)
 
 ## Body Clean Up 
 
