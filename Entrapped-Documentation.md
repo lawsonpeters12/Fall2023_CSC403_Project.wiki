@@ -303,38 +303,47 @@ This section documents the Character Select screen for the game.
 
 ## Title Screen
 
+The title screen is the first thing the user sees when they start the program. It is an instance of `FormTitleScreen`. It displays two buttons, `New Game` and `Load Game`. If the New Game button is pressed, it closes the title screen and opens the Character Selection screen. If the Load Game button is pressed, the user can restore their progress from one of 3 save files.
+
 ![](https://github.com/lawsonpeters12/Fall2023_CSC403_Project/blob/dev/Project/Fall2020_CSC403_Project/Resources/titlescreenexample.PNG)
 
 ## Character Overview
 
-The character select screen is built on the `FormCharacterSelect` Windows Form. It is the first form instantiated when the program is run. The form consists of a background image of the 3 playable characters: `Peter`, `The Sponge`, and `Wormy`. There are buttons associated for each of these characters. When the user presses one of these buttons, an instance of `FrmLevel` is created with the chosen Character passed as a parameter. The Character Select Form is then closed.
+The character select screen is built on the `FormCharacterSelect` Windows Form. It is the first form instantiated when the program is run. The form consists of a background image of the 3 playable characters: `Johnny`, `Jimmy`, and `Jenny`. There are buttons associated for each of these characters. When the user presses one of these buttons, the player's `PlayerModel` attribute changes to whoever they picked. An instance of `FrmLevelBase` is then created with the player passed as a parameter. The Character Select Form is then closed, and `FrmLevel` is opened.
 
 ![](https://github.com/lawsonpeters12/Fall2023_CSC403_Project/blob/dev/Project/Fall2020_CSC403_Project/Resources/characterselectexample.PNG)
 Implemented by Lawson Peters
 
 ## Character Usage
 
-The Character Select Form is the first thing the user sees when they run the program. They are shown the sprites for the 3 playable characters and given clickable buttons to choose who they wish to play as. When the user presses a button, the character associated with that button is stored as a string and passed into an instance of `FrmLevel`. The chosen character is one of the attributes that can be `Saved` and `Loaded`. When `FrmLevel` is instantiated, the `picPlayer` PictureBox is set to the image of the chosen character. This is implemented in the `FrmLevel_Load` method of the `FrmLevel.cs` file as shown below:
-```
-            // Sets the image of the player's character to whoever was chosen in Character Select
-            if (Character == "Peter")
-            {
-                picPlayer.Image = picPeter;
-                picPlayer.SizeMode = PictureBoxSizeMode.StretchImage;
-                this.Invalidate();
-            }
-            else if (Character == "The Sponge")
-            {
-                picPlayer.Image = picSponge;
-                picPlayer.SizeMode = PictureBoxSizeMode.StretchImage;
-                this.Invalidate();
-            }
-            else if (Character == "Wormy")
-            {
-                picPlayer.Image = picWormy;
-                picPlayer.SizeMode = PictureBoxSizeMode.StretchImage;
-                this.Invalidate();
-            }
+The Character Select Form is displayed to the user after the title screen. They are shown the sprites for the 3 playable characters and given clickable buttons to choose who they wish to play as. When the user presses a button, the character associated with that button is stored in the `PlayerModel` attribute of `player` and the player passed into an instance of `FrmLevelBase`. The player's character is one of the attributes that can be `Saved` and `Loaded`.
+
+```        
+private void buttonJohnny_Click(object sender, EventArgs e)
+        {
+            CreatePlayer(PlayerCharacter.Johnny, "level1");
+        }
+
+        // Sets the player's Character as Jimmy
+        private void buttonJimmy_Click(object sender, EventArgs e)
+        {
+            CreatePlayer(PlayerCharacter.Jimmy, "level1");
+        }
+
+        // Sets the player's Character as Jenny
+        private void buttonJenny_Click(object sender, EventArgs e)
+        {
+            CreatePlayer(PlayerCharacter.Jenny, "level1");
+        }
+        
+        // loads the new player into level 1
+        private void CreatePlayer(PlayerCharacter playerCharacter, string levelName)
+        {
+            player.PlayerModel = playerCharacter;
+            FrmLevelBase level = new FrmLevel(player);
+            level.Show();
+            Hide();
+        }
 ```
 
 Whenever the player collides with an enemy, an instance of `FrmBattle` is created. The user's character is passed as a parameter into the form. The `picPlayer` PictureBox in the `FrmBattle` form is set to an image of the player's character in the `Setup` function in `FrmBattle.cs`.
