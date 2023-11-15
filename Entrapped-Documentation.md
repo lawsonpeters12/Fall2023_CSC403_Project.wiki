@@ -15,6 +15,8 @@ This page documents the `FrmLevel.cs` file and what it interacts with.
 8. [FormWinScreen](#formwinscreen)
 9. [FormLoseScreen](#formlosescreen)
 10. [Losing and Winning Game](#losing-and-winning-game)
+11. [Items](#items)
+12. [Inventory](#inventory)
 
 
 ## FrmLevel Overview
@@ -181,11 +183,12 @@ To avoid having the player stuck in the `FrmLevel` window indefinitely, `FormWin
 ## Items
 
 ## Inventory
+<img width="218" alt="inventorySprites" src="https://github.com/lawsonpeters12/Fall2023_CSC403_Project/assets/100650062/15f3df30-0ffa-4481-9e7d-ce4e542b52d1">
+
 
 
 
 # Battle
-<img width="218" alt="inventorySprites" src="https://github.com/lawsonpeters12/Fall2023_CSC403_Project/assets/100650062/b38c055c-b8e8-4d44-9114-5b2fe7db1521">
 
 ## Introduction
 
