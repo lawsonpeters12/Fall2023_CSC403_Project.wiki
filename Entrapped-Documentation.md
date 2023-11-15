@@ -66,6 +66,8 @@ The program supports saving and loading game states using the 3 different save f
 
 Saving and loading is accomplished by serializing the player character object into a json file for saving. This file is then deserialized back into the player object for loading. The game is also able to check if a save slot file exists and disallows players from choosing a load slot with no save information. 
 
+This save and load functionality is superior to the first sprint's in several ways. Firstly, each value does not have to be chosen and saved individually. This also means that values no longer have to be parsed and loaded individually. Also, by using the json file format, the whole entire player object can be stored and reinitialized instead of just key values. This saved a lot of time on myself as I'm now able to grab the values I need from the player to get them back to where they were when they saved the game easily.
+
 Created by Michael Hebert.
 
 ## Keyboard Controls
