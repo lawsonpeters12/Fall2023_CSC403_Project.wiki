@@ -34,8 +34,9 @@ The `FrmLevel` class is a Windows Forms application that contains the starting l
 - The player's `Character`, `Health`, `Location`, `Experience`, and `Level` are tracked.
 
 ### Enemies
-- The form is initialized with three enemies: `enemyPoisonPacket`, `bossKoolaid`, and `enemyCheeto`.
-- Each enemy has a unique level and stats.
+- The form is initialized with three enemies: 
+        `Ghost`, `HellHound`, `HellBeast`, `Rat`, `Slime`, `Crawly`, `miniBoss`, `Boss`
+- Each enemy has a unique level and name.
 - Their health and defeat status are tracked.
 
 ### Walls
@@ -145,41 +146,7 @@ The player can open the map by pressing the `M` key, instantiating `FormMap`. Th
 
 ## Body Clean Up 
 
-Due to the enemies being hardcoded, the body cleanup was more difficult than it led on. The function takes an enemy parameter and runs the `this.Invalidate()` function from the `System.Windows.Forms` library after comparing the parameter to each instance of the enemies to find out which enemy needs to be deleted. The images and background images attached to that enemy are set to empty and the collider box is moved off the screen so the player cannot reengage in battle. 
-
-It was decided this was the best place to insert the `FormWinScreen` function as the Body Clean Up will only be called if the enemy's health is equal to or below zero, indicating that the player won the game.
-
-```
- public void BodyCleanUp(Enemy enemy)
- {
-     if (enemy == bossKoolaid)
-     {
-         picBossKoolAid.Image = null;
-         picBossKoolAid.BackgroundImage = null;
-         bossKoolaid.Collider.MovePosition(0, 0);
-         this.Invalidate();
-
-         // If boss is defeated, win screen is pulled up.
-         FormWinScreen = new FormWinScreen(this);
-         FormWinScreen.Show();
-         FormWinScreen.FormBorderStyle = FormBorderStyle.None;
-     }
-     else if (enemy == enemyCheeto)
-     {
-         picEnemyCheeto.Image = null;
-         picEnemyCheeto.BackgroundImage = null;
-         enemyCheeto.Collider.MovePosition(0, 0);
-         this.Invalidate();
-     }
-     else
-     {
-         picEnemyPoisonPacket.Image = null;
-         picEnemyPoisonPacket.BackgroundImage = null; 
-         enemyPoisonPacket.Collider.MovePosition(0, 0);
-         this.Invalidate();
-     }
- }
-```
+Body Clean Up is a method in charge of deleting the PictureBoxes of the enemies after they are defeated. They will disappear for the rest of the game until a new game is initiated. 
 
 ## FormWinScreen
 
