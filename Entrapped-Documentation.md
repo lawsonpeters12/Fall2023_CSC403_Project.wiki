@@ -319,7 +319,7 @@ Implemented by Lawson Peters
 The Character Select Form is displayed to the user after the title screen. They are shown the sprites for the 3 playable characters and given clickable buttons to choose who they wish to play as. When the user presses a button, the character associated with that button is stored in the `PlayerModel` attribute of `player` and the player passed into an instance of `FrmLevelBase`. The player's character is one of the attributes that can be `Saved` and `Loaded`.
 
 ```        
-private void buttonJohnny_Click(object sender, EventArgs e)
+        private void buttonJohnny_Click(object sender, EventArgs e)
         {
             CreatePlayer(PlayerCharacter.Johnny, "level1");
         }
