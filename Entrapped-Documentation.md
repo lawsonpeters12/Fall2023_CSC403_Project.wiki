@@ -181,6 +181,11 @@ The player can view their inventory by pressing the `I` key, which instantiates 
 
 ![](https://github.com/lawsonpeters12/Fall2023_CSC403_Project/blob/dev/Project/Fall2020_CSC403_Project/Resources/inventoryexample.PNG)
 
+## Music
+
+Each level was assigned a certain music soundtrack using the `SoundPlayer` library to play in the background. To align with the castle theme, the music is medieval themed while the sewers are more chaotic. There is also boss music for the final battle. 
+Music was also attached to the `WinFormScreen` and the `FormTitleScreen` when the forms are opened. 
+
 # Battle
 
 ## Introduction
@@ -334,7 +339,3 @@ The Character Select Form is displayed to the user after the title screen. They 
 
 Whenever the player collides with an enemy, an instance of `FrmBattle` is created. The user's character is passed as a parameter into the form. The `picPlayer` PictureBox in the `FrmBattle` form is set to an image of the player's character in the `Setup` function in `FrmBattle.cs`.
 
-## Music
-
-Each level was assigned a certain music soundtrack to play in the background. To align with the castle theme, the music is medieval themed while the sewers are more chaotic. There is also boss music for the final battle. 
-Music was also attached to the `WinFormScreen` and the `FormTitleScreen` when the forms are opened. 
