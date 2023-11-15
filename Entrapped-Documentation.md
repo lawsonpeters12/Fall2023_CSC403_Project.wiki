@@ -1,7 +1,7 @@
 # Level Forms
 
 ## Introduction
-This page documents the `FrmLevel.cs` file and what it interacts with.
+This page documents the all level forms and how the player can interact with them.
 
 ## Table of Contents
 
