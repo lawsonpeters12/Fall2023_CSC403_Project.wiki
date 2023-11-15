@@ -7,7 +7,7 @@ This page documents the `FrmLevel.cs` file and what it interacts with.
 
 1. [FrmLevel Overview](#frmlevel-overview)
 2. [Key Components](#key-components)
-3. [FrmLevel Usage](#frmlevel-usage)
+3. [FrmLevelBase](#frmlevelbase)
 4. [Saving and Loading](#saving-and-loading)
 5. [Keyboard Controls](#keyboard-controls)
 6. [Pause Menu](#pause-menu)
@@ -42,9 +42,11 @@ The `FrmLevel` class is a Windows Forms application that contains the starting l
 - The form includes walls across the map that restrict character movements.
 - The `walls` array contains the wall positions and colliders.
 
-## FrmLevel Usage
+## FrmLevelBase
 
-The `FrmLevel` class is instantiated either when the player selects a character or when the user loads the game from a previous save state. The player can move the character using arrow keys or "WASD" and engage in battles with enemies by walking into them. As the player defeats enemies, they gain experience and can level up to become stronger.
+To simplify level creation, the `FrmLevelBase` class was made. As the name suggests, `FrmLevelBase` serves as a base for all of the level forms in the game. As such, all level forms inherit from it instead of `Form`. `FrmLevelBase` contains all shared functions for the different level forms in the game such as movement; player, enemy, and item instantiation; saving and loading; character movement and collision; and body and item cleanup.
+
+Created by Michael Hebert.
 
 ## Saving and Loading
 
@@ -56,16 +58,16 @@ Created by Michael Hebert.
 
 ## Keyboard Controls
 
-`FrmLevel` interacts with keyboard inputs from the user. The `keysPressed` List tracks which keys are being pressed down. This is done through the `FrmLevel_KeyDown` and `FrmLevel_KeyUp` functions. Whenever a key is pressed, it is added to `keysPressed`, and when it is released, it is removed from the list. It is implemented as shown below:
+`FrmLevelBase` interacts with keyboard inputs from the user. The `keysPressed` List tracks which keys are being pressed down. This is done through the `BaseKeyDown` and `BaseKeyUp` functions. Whenever a key is pressed, it is added to `keysPressed`, and when it is released, it is removed from the list. It is implemented as shown below:
 ```        
-private void FrmLevel_KeyUp(object sender, KeyEventArgs e)
+private void BaseKeyUp(object sender, KeyEventArgs e)
 {
     keysPressed.Remove(e.KeyCode);
     player.ResetMoveSpeed();
 }
 ```
 ```
-private void FrmLevel_KeyDown(object sender, KeyEventArgs e)
+private void BaseKeyDown(object sender, KeyEventArgs e)
     {
     // keysPressed tracks all keys currently being held down
     if (!keysPressed.Contains(e.KeyCode))
@@ -76,7 +78,7 @@ private void FrmLevel_KeyDown(object sender, KeyEventArgs e)
 
 
 
-The following key inputs are supported by the `FrmLevel_KeyDown` method in `FrmLevel.cs`:
+The following key inputs are supported by the `BaseKeyDown` method in `FrmLevelBase.cs`:
 - **Movement Keys (Up Arrow, Down Arrow, Left Arrow, Right Arrow, W, A, S, D)**: Move the player's character. Orthogonal and Diagonal movement is supported. To move orthogonally, hold down 1 direction key. To move diagonally, hold down 2 movement keys simultaneously. For example, holding down "W" and "A" will move your character in the up-left diagonal direction. Implemented by Lawson Peters
 - **I**: Open the inventory form by creating an instance of `FormInventory`. Contains the items of the player and an X button to close inventory.
 - **Escape**: Opens `FormPauseMenu` and pauses the game. The PauseMenu Form contains buttons for `Exit`, `Resume`, `Restart`, `Save`, and `Load`. 
