@@ -182,8 +182,12 @@ To avoid having the player stuck in the `FrmLevel` window indefinitely, `FormWin
 
 ## Items
 
-## Inventory
+Items are initiated to the level through the 'Item' class. The items that are offered in this game are the health potion, the bow with arrows, and 3 keys. Items are added to the player's inventory upon contact with the player. Items in the player's inventory can be used to increase the player's health in and outside of battle, do extra damage to enemies, or open doors to access new parts of the level. 
+
 <img width="218" alt="inventorySprites" src="https://github.com/lawsonpeters12/Fall2023_CSC403_Project/assets/100650062/15f3df30-0ffa-4481-9e7d-ce4e542b52d1">
+
+## Inventory
+
 
 
 
