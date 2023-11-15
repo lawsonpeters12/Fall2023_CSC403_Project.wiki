@@ -11,12 +11,13 @@ This page documents the `FrmLevel.cs` file and what it interacts with.
 4. [Saving and Loading](#saving-and-loading)
 5. [Keyboard Controls](#keyboard-controls)
 6. [Pause Menu](#pause-menu)
-7. [Body Clean Up](#body-clean-up)
-8. [FormWinScreen](#formwinscreen)
-9. [FormLoseScreen](#formlosescreen)
-10. [Losing and Winning Game](#losing-and-winning-game)
-11. [Items](#items)
-12. [Inventory](#inventory)
+7. [Map](#map)
+8. [Body Clean Up](#body-clean-up)
+9. [FormWinScreen](#formwinscreen)
+10. [FormLoseScreen](#formlosescreen)
+11. [Losing and Winning Game](#losing-and-winning-game)
+12. [Items](#items)
+13. [Inventory](#inventory)
 
 
 ## FrmLevel Overview
@@ -134,12 +135,6 @@ Application.Restart();
 
 ![](https://github.com/lawsonpeters12/Fall2023_CSC403_Project/blob/dev/Project/Fall2020_CSC403_Project/Resources/pausemenuexample.PNG)
 
-## Inventory
-
-The player can view their inventory by pressing the `I` key, which instantiates `FormInventory`, which displays the player's items, health, level, experience, and character. When the player collides with an item on the ground, the item is removed from the level and added to the player's inventory.
-
-![](https://github.com/lawsonpeters12/Fall2023_CSC403_Project/blob/dev/Project/Fall2020_CSC403_Project/Resources/inventoryexample.PNG)
-
 
 ## Map
 
@@ -207,6 +202,12 @@ To avoid having the player stuck in the game indefinitely, `FormWinScreen` and `
 Items are initiated to the level through the 'Item' class. The items that are offered in this game are the health potion, the bow with arrows, and 3 keys. Items are added to the player's inventory upon contact with the player. Items in the player's inventory can be used to increase the player's health in and outside of battle, do extra damage to enemies, or open doors to access new parts of the level. 
 
 <img width="218" alt="inventorySprites" src="https://github.com/lawsonpeters12/Fall2023_CSC403_Project/assets/100650062/15f3df30-0ffa-4481-9e7d-ce4e542b52d1">
+
+## Inventory
+
+The player can view their inventory by pressing the `I` key, which instantiates `FormInventory`, which displays the player's items, health, level, experience, and character. When the player collides with an item on the ground, the item is removed from the level and added to the player's inventory.
+
+![](https://github.com/lawsonpeters12/Fall2023_CSC403_Project/blob/dev/Project/Fall2020_CSC403_Project/Resources/inventoryexample.PNG)
 
 # Battle
 
