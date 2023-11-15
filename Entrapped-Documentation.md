@@ -111,9 +111,15 @@ Inventory Menu and Pause Menu instantiation for key inputs shown below:
             }
 ```
 
+## Inventory
+
+![](https://github.com/lawsonpeters12/Fall2023_CSC403_Project/blob/dev/Project/Fall2020_CSC403_Project/Resources/inventoryexample.PNG)
+
 ## Pause Menu
 
 The Pause Menu can be accessed by pressing `Escape` on your keyboard, which will create an instance of `FormPauseMenu` and pause the game. The PauseMenu Form has the following features:
+
+![](https://github.com/lawsonpeters12/Fall2023_CSC403_Project/blob/dev/Project/Fall2020_CSC403_Project/Resources/pausemenuexample.PNG)
 
 -  **Exit button**: Closes the program. 
 ```
@@ -174,13 +180,13 @@ It was decided this was the best place to insert the `FormWinScreen` function as
 
 FormWinScreen initializes a `Windows.System` form that has buttons that allows the player to Exit the game. The exit button leverages `Application.Exit()` function to close the `frmLevel` window. `FormWinScreen` is called when the `BodyCleanup` method is called with the final boss as the parameter.
 
-![](https://github.com/lawsonpeters12/Fall2023_CSC403_Project/blob/dev/Project/Fall2020_CSC403_Project/Resources/win%20screen%20example.png)
+![](https://github.com/lawsonpeters12/Fall2023_CSC403_Project/blob/dev/Project/Fall2020_CSC403_Project/Resources/winscreenexample.PNG)
  
 ## FormLoseScreen
 
 FormLoseScreen initializes a `Windows.System` form that has buttons that allows the player to Exit the game or load a game from the user's last save. The exit button leverages `Application.Exit()` function to close the `frmLevel` window. `FormWinScreen` is called when the `BodyCleanup` method is called with the final boss as the parameter.
 
-![](https://github.com/lawsonpeters12/Fall2023_CSC403_Project/blob/dev/Project/Fall2020_CSC403_Project/Resources/lose%20screen%20example.PNG)
+![](https://github.com/lawsonpeters12/Fall2023_CSC403_Project/blob/dev/Project/Fall2020_CSC403_Project/Resources/losescreenexample.PNG)
 
 ## Losing and Winning Game 
 
@@ -213,7 +219,7 @@ FrmBattle Windows form and BattleCharacter
 
 Enemy battles are built on the `FrmBattle` Windows form along with the `BattleCharacter` character class. The battle screen is called when the player character collides with an enemy inside of the level. Upon entering the battle screen, the player is presented with their character on the left with their current health, experience, and level along with an "Attack" button. On the right, their opponent is shown with their health and level. Attributes for both the player and enemy are stored using a central character class called `BattleCharacter`. This class governs health, damage, and experience level.
 
-![](https://github.com/lawsonpeters12/Fall2023_CSC403_Project/blob/dev/Project/Fall2020_CSC403_Project/Resources/battle%20form%20example.PNG)
+![](https://github.com/lawsonpeters12/Fall2023_CSC403_Project/blob/dev/Project/Fall2020_CSC403_Project/Resources/battlescreenexample.PNG)
 
 ## Battle Usage
 
@@ -286,7 +292,7 @@ Inherits all values from `BattleCharacter`. Adds an enemy image, `Img` and a bac
 Enemy enemy = new Enemy(position, collider, level, isDefeated);
 ```
 
-# Character Selection
+# Title Screen and Character Selection
 
 ## Introduction
 
@@ -295,11 +301,15 @@ This section documents the Character Select screen for the game.
 1. [Character Overview](#character-overview)
 2. [Character Usage](#character-usage)
 
+## Title Screen
+
+![](https://github.com/lawsonpeters12/Fall2023_CSC403_Project/blob/dev/Project/Fall2020_CSC403_Project/Resources/titlescreenexample.PNG)
+
 ## Character Overview
 
 The character select screen is built on the `FormCharacterSelect` Windows Form. It is the first form instantiated when the program is run. The form consists of a background image of the 3 playable characters: `Peter`, `The Sponge`, and `Wormy`. There are buttons associated for each of these characters. When the user presses one of these buttons, an instance of `FrmLevel` is created with the chosen Character passed as a parameter. The Character Select Form is then closed.
 
-![](https://github.com/lawsonpeters12/Fall2023_CSC403_Project/blob/dev/Project/Fall2020_CSC403_Project/Resources/charselectfinished.png)
+![](https://github.com/lawsonpeters12/Fall2023_CSC403_Project/blob/dev/Project/Fall2020_CSC403_Project/Resources/characterselectexample.PNG)
 Implemented by Lawson Peters
 
 ## Character Usage
