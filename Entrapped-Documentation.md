@@ -122,8 +122,8 @@ Close();
 ```
 Application.Restart();
 ```
--  **Save button**: Saves current player and level attributes to `Save.txt`.
--  **Load Button**: Sets the current player and level attributes to what is in the `Save.txt` file.
+-  **Save button**: Opens the save menu.
+-  **Load Button**: Opens the load menu.
 
 ![](https://github.com/lawsonpeters12/Fall2023_CSC403_Project/blob/dev/Project/Fall2020_CSC403_Project/Resources/pausemenuexample.PNG)
 
